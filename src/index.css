@@ -1,0 +1,847 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Comic Sans MS', 'Chalkboard', 'Comic Neue', cursive, sans-serif;
+  background: #FFF2E0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.game-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: url('./assets/background.svg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Mute Button */
+.mute-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 4px solid rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.mute-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.mute-btn:active {
+  transform: scale(0.95);
+}
+
+/* Start Screen */
+.start-screen {
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.safari-title h1 {
+  font-size: 2.5rem;
+  color: #2E7D32;
+  text-shadow: 3px 3px 0 #fff, -1px -1px 0 #fff;
+  margin-bottom: 10px;
+}
+
+.title-animals {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.safari-bus-intro {
+  margin: 20px 0;
+}
+
+.bus-body {
+  background: #FFA500;
+  border-radius: 20px;
+  padding: 15px;
+  display: inline-block;
+  border: 4px solid #8B4513;
+  position: relative;
+}
+
+.bus-window {
+  background: #87CEEB;
+  border-radius: 10px;
+  padding: 10px 15px;
+  margin: 5px;
+  display: inline-block;
+  border: 3px solid #4a90a4;
+}
+
+.bus-window .kid {
+  font-size: 1.8rem;
+  margin: 0 5px;
+}
+
+.bus-wheels {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 60px;
+}
+
+.wheel {
+  font-size: 1.5rem;
+}
+
+.intro-text {
+  font-size: 1.1rem;
+  color: #333;
+  margin: 20px 0;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+.start-button {
+  font-size: 1.5rem;
+  padding: 15px 40px;
+  background: linear-gradient(180deg, #4CAF50 0%, #2E7D32 100%);
+  color: white;
+  border: 4px solid #1B5E20;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 0 #1B5E20;
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #1B5E20;
+}
+
+.start-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1B5E20;
+}
+
+/* Score Bar */
+.score-bar {
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stars {
+  display: flex;
+  gap: 5px;
+  background: #ffffff;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+.star {
+  font-size: 1.5rem;
+  color: #000000;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.star.earned {
+  color: #FFD700;
+  animation: starPop 0.5s ease;
+}
+
+.progress {
+  color: #000000;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #ffffff;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+/* Safari Scene */
+.safari-scene {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Cutaway Scene */
+.cutaway-scene {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.cutaway-background {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.safari-car {
+  position: absolute;
+  bottom: 12%;
+  height: 210px;
+  transform: scaleX(-1);
+  animation: carDrive 3s linear forwards;
+}
+
+@keyframes carDrive {
+  0% {
+    left: -200px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+}
+
+.sun {
+  display: none;
+}
+
+.clouds {
+  display: none;
+}
+
+.cloud {
+  display: none;
+}
+
+.cloud1 {
+  display: none;
+}
+
+.cloud2 {
+  display: none;
+}
+
+.landscape {
+  position: absolute;
+  top: 30%;
+  left: 0;
+  right: 0;
+  bottom: 45%;
+}
+
+.trees {
+  display: none;
+}
+
+.tree {
+  display: none;
+}
+
+.grass {
+  display: none;
+}
+
+/* Animal Area */
+.animal-area {
+  position: absolute;
+  top: calc(50% + 150px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.animal {
+  position: relative;
+  animation: animalAppear 0.5s ease;
+}
+
+.animal-image {
+  width: 156px;
+  height: 156px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.animal.happy {
+  animation: happyBounce 0.5s ease infinite;
+}
+
+.food-animation {
+  position: absolute;
+  top: 50%;
+  right: -60px;
+  animation: foodThrow 0.8s ease-out;
+}
+
+.food {
+  font-size: 2rem;
+}
+
+/* Speech Bubbles */
+.speech-bubble {
+  position: absolute;
+  background: white;
+  border-radius: 26px;
+  padding: 20px 33px;
+  border: 5px solid #333;
+  z-index: 20;
+  max-width: 364px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 10px solid transparent;
+  border-top-color: white;
+}
+
+.question-bubble {
+  top: calc(5% + 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bubblePop 0.3s ease;
+  padding: 32px 52px !important;
+  max-width: 550px !important;
+  border-radius: 33px;
+}
+
+.question-bubble p {
+  font-size: 2.1rem !important;
+  color: #333;
+  font-weight: bold;
+}
+
+.feedback-bubble {
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bubblePop 0.3s ease;
+  padding: 32px 52px !important;
+  max-width: 550px !important;
+  border-radius: 33px;
+}
+
+.feedback-bubble.correct {
+  background: #90EE90;
+  border-color: #228B22;
+}
+
+.feedback-bubble.correct::after {
+  border-top-color: #90EE90;
+}
+
+.feedback-bubble.incorrect {
+  background: #FFB6C1;
+  border-color: #DC143C;
+}
+
+.feedback-bubble.incorrect::after {
+  border-top-color: #FFB6C1;
+}
+
+.feedback-bubble p {
+  font-size: 2rem !important;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Bus Interior */
+.bus-interior {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+}
+
+.bus-frame {
+  display: none;
+}
+
+.window-frame {
+  display: none;
+}
+
+.tour-guide {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  z-index: 15;
+}
+
+.guide-emoji {
+  font-size: 3rem;
+}
+
+.throwing-food {
+  position: absolute;
+  top: 0;
+  left: -30px;
+  font-size: 1.5rem;
+  animation: throwFood 0.8s ease-out;
+}
+
+.kids-row {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.seat {
+  padding: 10px 15px;
+}
+
+.kid-in-bus {
+  font-size: 2.5rem;
+  animation: kidBounce 2s ease-in-out infinite;
+}
+
+.seat:nth-child(1) .kid-in-bus { animation-delay: 0s; }
+.seat:nth-child(2) .kid-in-bus { animation-delay: 0.3s; }
+.seat:nth-child(3) .kid-in-bus { animation-delay: 0.6s; }
+.seat:nth-child(4) .kid-in-bus { animation-delay: 0.9s; }
+
+/* Answer Buttons */
+.answer-buttons {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.answer-btn {
+  font-size: 1.5rem;
+  padding: 15px 50px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 4px solid;
+}
+
+.yes-btn {
+  background: linear-gradient(180deg, #4CAF50 0%, #2E7D32 100%);
+  color: white;
+  border-color: #1B5E20;
+  box-shadow: 0 6px 0 #1B5E20;
+}
+
+.no-btn {
+  background: linear-gradient(180deg, #F44336 0%, #C62828 100%);
+  color: white;
+  border-color: #8B0000;
+  box-shadow: 0 6px 0 #8B0000;
+}
+
+.answer-btn:hover {
+  transform: translateY(-3px);
+}
+
+.answer-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0;
+}
+
+.yes-btn:active { box-shadow: 0 2px 0 #1B5E20; }
+.no-btn:active { box-shadow: 0 2px 0 #8B0000; }
+
+.next-btn {
+  font-size: 1.3rem;
+  padding: 15px 40px;
+  background: linear-gradient(180deg, #2196F3 0%, #1565C0 100%);
+  color: white;
+  border: 4px solid #0D47A1;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+  box-shadow: 0 6px 0 #0D47A1;
+  transition: transform 0.2s;
+}
+
+.next-btn:hover {
+  transform: translateY(-2px);
+}
+
+.next-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0D47A1;
+}
+
+.transitioning-text {
+  color: #000000;
+  font-size: 1.3rem;
+  padding: 15px 40px;
+  animation: pulse 0.5s ease-in-out infinite;
+}
+
+/* Celebration Overlay */
+.celebration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.confetti {
+  position: absolute;
+  font-size: 2rem;
+  animation: confettiFall 1.5s ease-out forwards;
+}
+
+.confetti:nth-child(1) { left: 10%; animation-delay: 0s; }
+.confetti:nth-child(2) { left: 30%; animation-delay: 0.1s; }
+.confetti:nth-child(3) { left: 50%; animation-delay: 0.2s; }
+.confetti:nth-child(4) { left: 70%; animation-delay: 0.15s; }
+.confetti:nth-child(5) { left: 90%; animation-delay: 0.05s; }
+
+/* End Screen */
+.end-screen {
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.end-screen h1 {
+  font-size: 2.5rem;
+  color: #FFD700;
+  text-shadow: 3px 3px 0 #333;
+  margin-bottom: 20px;
+}
+
+.final-score {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 20px 40px;
+  margin: 20px 0;
+}
+
+.stars-display {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stars-display .star {
+  font-size: 2rem;
+}
+
+.stars-display .star.earned {
+  animation: starSpin 1s ease;
+}
+
+.stars-display .star.empty {
+  opacity: 0.5;
+}
+
+.score-text {
+  font-size: 1.5rem;
+  color: white;
+  font-weight: bold;
+}
+
+.end-message {
+  font-size: 1.3rem;
+  color: #FFD700;
+  margin: 15px 0;
+}
+
+.end-animals {
+  font-size: 2rem;
+  margin: 20px 0;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes starPop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes starSpin {
+  0% { transform: scale(0) rotate(0deg); }
+  50% { transform: scale(1.2) rotate(180deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+@keyframes animalAppear {
+  0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes happyBounce {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+@keyframes foodThrow {
+  0% {
+    transform: translateX(100px) translateY(50px) scale(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(50px) translateY(-20px) scale(1);
+  }
+  100% {
+    transform: translateX(0) translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes throwFood {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100px) translateY(-50px);
+    opacity: 0;
+  }
+}
+
+@keyframes bubblePop {
+  0% { transform: translateX(-50%) scale(0); }
+  50% { transform: translateX(-50%) scale(1.1); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+@keyframes busMove {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(30px); }
+  70% { transform: translateX(-30px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes cloudMove {
+  0% { transform: translateX(-100px); }
+  100% { transform: translateX(calc(100vw + 100px)); }
+}
+
+@keyframes kidBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Large screen adjustments */
+@media (min-width: 1200px) {
+  .safari-title h1 {
+    font-size: 4rem;
+  }
+
+  .title-animals {
+    font-size: 4rem;
+  }
+
+  .intro-text {
+    font-size: 1.5rem;
+    max-width: 600px;
+  }
+
+  .start-button {
+    font-size: 2rem;
+    padding: 20px 60px;
+  }
+
+  .bus-window .kid {
+    font-size: 2.5rem;
+  }
+
+  .score-bar {
+    padding: 15px 40px;
+  }
+
+  .star {
+    font-size: 2rem;
+  }
+
+  .progress {
+    font-size: 1.3rem;
+  }
+
+  .animal-image {
+    width: 250px;
+    height: 250px;
+  }
+
+  .sun {
+    font-size: 5rem;
+  }
+
+  .cloud {
+    font-size: 5rem;
+  }
+
+  .tree {
+    font-size: 5rem;
+  }
+
+  .speech-bubble {
+    padding: 25px 40px;
+    max-width: 450px;
+  }
+
+  .question-bubble p,
+  .feedback-bubble p {
+    font-size: 1.8rem;
+  }
+
+  .guide-emoji {
+    font-size: 5rem;
+  }
+
+  .kid-in-bus {
+    font-size: 4rem;
+  }
+
+  .seat {
+    padding: 15px 25px;
+  }
+
+  .kids-row {
+    gap: 40px;
+    bottom: 40px;
+  }
+
+  .answer-btn {
+    font-size: 2rem;
+    padding: 20px 80px;
+  }
+
+  .next-btn {
+    font-size: 1.8rem;
+    padding: 20px 60px;
+  }
+
+  .answer-buttons {
+    padding: 30px;
+    gap: 50px;
+  }
+
+  .end-screen h1 {
+    font-size: 4rem;
+  }
+
+  .stars-display .star {
+    font-size: 3rem;
+  }
+
+  .score-text {
+    font-size: 2rem;
+  }
+
+  .end-message {
+    font-size: 1.8rem;
+  }
+
+  .end-animals {
+    font-size: 3rem;
+  }
+
+  .confetti {
+    font-size: 3rem;
+  }
+}
+
+/* Small screen adjustments */
+@media (max-width: 600px) {
+  .safari-title h1 {
+    font-size: 1.8rem;
+  }
+
+  .animal-image {
+    width: 94px;
+    height: 94px;
+  }
+
+  .question-bubble p,
+  .feedback-bubble p {
+    font-size: 1rem;
+  }
+
+  .answer-btn {
+    font-size: 1.2rem;
+    padding: 12px 30px;
+  }
+
+  .kids-row {
+    gap: 10px;
+  }
+
+  .kid-in-bus {
+    font-size: 1.8rem;
+  }
+
+  .seat {
+    padding: 8px 10px;
+  }
+}
